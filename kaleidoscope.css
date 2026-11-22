@@ -8,6 +8,7 @@
   --kaleido-facet-left: 37.06%;
   --kaleido-facet-right: 62.94%;
   --kaleido-facet-top: 1.7%;
+  --kaleido-diamond-size: 72px;
 }
 
 /* Put this class on a section to create a static mirrored wallpaper. */
@@ -26,6 +27,18 @@
   width: max(100%, 100vh);
   aspect-ratio: 1;
   background-image:
+    linear-gradient(
+      45deg,
+      transparent 46%,
+      color-mix(in srgb, var(--kaleido-yellow) 46%, transparent) 49%,
+      transparent 53%
+    ),
+    linear-gradient(
+      -45deg,
+      transparent 46%,
+      color-mix(in srgb, var(--kaleido-orange) 40%, transparent) 49%,
+      transparent 53%
+    ),
     repeating-conic-gradient(
       from 15deg,
       color-mix(in srgb, var(--kaleido-red) 28%, transparent) 0deg 30deg,
@@ -35,8 +48,12 @@
     ),
     var(--kaleido-image);
   background-position: center;
-  background-size: cover, cover;
-  background-blend-mode: screen, normal;
+  background-size:
+    var(--kaleido-diamond-size) var(--kaleido-diamond-size),
+    var(--kaleido-diamond-size) var(--kaleido-diamond-size),
+    cover,
+    cover;
+  background-blend-mode: screen, screen, screen, normal;
   clip-path: polygon(
     50% 50%,
     var(--kaleido-facet-left) var(--kaleido-facet-top),
