@@ -5,46 +5,48 @@
   --kaleido-yellow: #ffd42a;
   --kaleido-black: #100604;
   --kaleido-image: url("https://picsum.photos/500/500");
-  --kaleido-tile-one-x: 1;
-  --kaleido-tile-one-y: 7;
-  --kaleido-tile-two-x: 5;
-  --kaleido-tile-two-y: 3;
-  --kaleido-tile-three-x: 7;
-  --kaleido-tile-three-y: 1;
+  --kaleido-facet-left: 37.06%;
+  --kaleido-facet-right: 62.94%;
+  --kaleido-facet-top: 1.7%;
 }
 
-/* Apply to a section or full page for a static kaleidoscope background. */
+/* Put this class on a section to create a static mirrored wallpaper. */
 .kaleidoscope {
+  position: relative;
   isolation: isolate;
   min-height: 100vh;
-  background-color: var(--kaleido-black);
+  overflow: hidden;
+  background: var(--kaleido-black);
+}
+
+.kaleidoscope__facet {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 100vh);
+  aspect-ratio: 1;
   background-image:
     repeating-conic-gradient(
       from 15deg,
-      var(--kaleido-red) 30deg,
-      var(--kaleido-orange) 60deg,
-      var(--kaleido-yellow) 90deg,
-      var(--kaleido-black) 120deg
-    ),
-    repeating-conic-gradient(
-      from 30deg,
-      var(--kaleido-orange) 60deg,
-      var(--kaleido-red) 120deg,
-      var(--kaleido-black) 180deg
-    ),
-    repeating-conic-gradient(
-      from 45deg,
-      var(--kaleido-yellow) 90deg,
-      var(--kaleido-black) 180deg,
-      var(--kaleido-red) 270deg
+      color-mix(in srgb, var(--kaleido-red) 28%, transparent) 0deg 30deg,
+      color-mix(in srgb, var(--kaleido-orange) 24%, transparent) 30deg 60deg,
+      color-mix(in srgb, var(--kaleido-yellow) 22%, transparent) 60deg 90deg,
+      color-mix(in srgb, var(--kaleido-black) 40%, transparent) 90deg 120deg
     ),
     var(--kaleido-image);
   background-position: center;
-  background-size:
-    calc(100% / var(--kaleido-tile-one-x)) calc(100% / var(--kaleido-tile-one-y)),
-    calc(100% / var(--kaleido-tile-two-x)) calc(100% / var(--kaleido-tile-two-y)),
-    calc(100% / var(--kaleido-tile-three-x)) calc(100% / var(--kaleido-tile-three-y)),
-    cover;
-  background-blend-mode: screen, screen, multiply, color;
-  filter: saturate(1.5) contrast(1.12);
+  background-size: cover, cover;
+  background-blend-mode: screen, normal;
+  clip-path: polygon(
+    50% 50%,
+    var(--kaleido-facet-left) var(--kaleido-facet-top),
+    var(--kaleido-facet-right) var(--kaleido-facet-top)
+  );
+  transform: translate(-50%, -50%) rotate(var(--facet-rotation));
+  transform-origin: center;
+  filter: saturate(1.5) contrast(1.2);
+}
+
+.kaleidoscope__facet:nth-child(even) {
+  transform: translate(-50%, -50%) rotate(var(--facet-rotation)) scaleX(-1);
 }
