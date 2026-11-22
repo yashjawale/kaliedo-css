@@ -1,0 +1,50 @@
+/* Customization constants */
+:root {
+  --kaleido-red: #e52218;
+  --kaleido-orange: #ff6a00;
+  --kaleido-yellow: #ffd42a;
+  --kaleido-black: #100604;
+  --kaleido-image: url("https://picsum.photos/500/500");
+  --kaleido-tile-one-x: 1;
+  --kaleido-tile-one-y: 7;
+  --kaleido-tile-two-x: 5;
+  --kaleido-tile-two-y: 3;
+  --kaleido-tile-three-x: 7;
+  --kaleido-tile-three-y: 1;
+}
+
+/* Apply to a section or full page for a static kaleidoscope background. */
+.kaleidoscope {
+  isolation: isolate;
+  min-height: 100vh;
+  background-color: var(--kaleido-black);
+  background-image:
+    repeating-conic-gradient(
+      from 15deg,
+      var(--kaleido-red) 30deg,
+      var(--kaleido-orange) 60deg,
+      var(--kaleido-yellow) 90deg,
+      var(--kaleido-black) 120deg
+    ),
+    repeating-conic-gradient(
+      from 30deg,
+      var(--kaleido-orange) 60deg,
+      var(--kaleido-red) 120deg,
+      var(--kaleido-black) 180deg
+    ),
+    repeating-conic-gradient(
+      from 45deg,
+      var(--kaleido-yellow) 90deg,
+      var(--kaleido-black) 180deg,
+      var(--kaleido-red) 270deg
+    ),
+    var(--kaleido-image);
+  background-position: center;
+  background-size:
+    calc(100% / var(--kaleido-tile-one-x)) calc(100% / var(--kaleido-tile-one-y)),
+    calc(100% / var(--kaleido-tile-two-x)) calc(100% / var(--kaleido-tile-two-y)),
+    calc(100% / var(--kaleido-tile-three-x)) calc(100% / var(--kaleido-tile-three-y)),
+    cover;
+  background-blend-mode: screen, screen, multiply, color;
+  filter: saturate(1.5) contrast(1.12);
+}
