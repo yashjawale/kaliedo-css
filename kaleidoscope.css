@@ -9,6 +9,8 @@
   --kaleido-facet-right: 62.94%;
   --kaleido-facet-top: 1.7%;
   --kaleido-diamond-size: 72px;
+  --kaleido-glass-blur: 0.65px;
+  --kaleido-glass-strength: 1;
 }
 
 /* Put this class on a section to create a static mirrored wallpaper. */
@@ -66,4 +68,44 @@
 
 .kaleidoscope__facet:nth-child(even) {
   transform: translate(-50%, -50%) rotate(var(--facet-rotation)) scaleX(-1);
+}
+
+/* Soft reflections and gentle refraction, like polished old glass. */
+.kaleidoscope::before,
+.kaleidoscope::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+}
+
+.kaleidoscope::before {
+  background:
+    linear-gradient(
+      112deg,
+      transparent 0 29%,
+      rgb(255 244 220 / 5%) 35%,
+      rgb(255 244 220 / 11%) 39%,
+      rgb(255 244 220 / 3%) 44%,
+      transparent 51% 100%
+    ),
+    linear-gradient(
+      174deg,
+      rgb(255 255 255 / 7%),
+      transparent 15% 79%,
+      rgb(255 226 184 / 5%)
+    );
+  mix-blend-mode: screen;
+  opacity: var(--kaleido-glass-strength);
+}
+
+.kaleidoscope::after {
+  background:
+    radial-gradient(ellipse at 18% 27%, rgb(255 255 255 / 7%), transparent 26%),
+    radial-gradient(ellipse at 78% 68%, rgb(255 231 197 / 6%), transparent 30%),
+    radial-gradient(ellipse at 56% 8%, rgb(255 255 255 / 5%), transparent 34%);
+  -webkit-backdrop-filter: blur(var(--kaleido-glass-blur)) saturate(1.06);
+  backdrop-filter: blur(var(--kaleido-glass-blur)) saturate(1.06);
+  opacity: var(--kaleido-glass-strength);
 }
