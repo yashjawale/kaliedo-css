@@ -45,43 +45,51 @@
           mode="soft-light"
           result="refracted-tones"
         />
-        <feDiffuseLighting
-          in="glass-ripple"
-          surfaceScale="3"
-          diffuseConstant="0.55"
-          lighting-color="#806b5a"
-          result="ripple-shading"
-        >
-          <feDistantLight azimuth="225" elevation="56" />
-        </feDiffuseLighting>
-        <feComponentTransfer in="ripple-shading" result="subtle-shading">
-          <feFuncA type="table" tableValues="0 0.22" />
+        <feColorMatrix
+          in="monochrome-ripple"
+          type="matrix"
+          values="
+            0 0 0 0 0
+            0 0 0 0 0
+            0 0 0 0 0
+            -1 0 0 0 1
+          "
+          result="dark-spot-mask"
+        />
+        <feComponentTransfer in="dark-spot-mask" result="deep-dark-spots">
+          <feFuncA type="discrete" tableValues="0 0 0 1" />
         </feComponentTransfer>
+        <feMorphology
+          in="deep-dark-spots"
+          operator="erode"
+          radius="0.6"
+          result="pit-centers"
+        />
+        <feGaussianBlur in="pit-centers" stdDeviation="0.35" result="soft-pit-centers" />
+        <feFlood flood-color="#d99a59" flood-opacity="0.58" result="warm-glint" />
+        <feComposite
+          in="warm-glint"
+          in2="soft-pit-centers"
+          operator="in"
+          result="pit-glow"
+        />
+        <feOffset in="soft-pit-centers" dx="-0.5" dy="-0.5" result="glint-shape" />
+        <feFlood flood-color="#f1c88b" flood-opacity="0.48" result="pale-glint" />
+        <feComposite
+          in="pale-glint"
+          in2="glint-shape"
+          operator="in"
+          result="pit-highlights"
+        />
+        <feBlend
+          in="pit-glow"
+          in2="pit-highlights"
+          mode="screen"
+          result="soft-pit-glints"
+        />
         <feBlend
           in="refracted-tones"
-          in2="subtle-shading"
-          mode="soft-light"
-          result="shaded-ripples"
-        />
-        <feSpecularLighting
-          in="glass-ripple"
-          surfaceScale="1.2"
-          specularConstant="0.08"
-          specularExponent="24"
-          lighting-color="#b98454"
-          result="glass-highlights"
-        >
-          <feDistantLight azimuth="225" elevation="58" />
-        </feSpecularLighting>
-        <feComposite
-          in="glass-highlights"
-          in2="SourceAlpha"
-          operator="in"
-          result="clipped-highlights"
-        />
-        <feBlend
-          in="shaded-ripples"
-          in2="clipped-highlights"
+          in2="soft-pit-glints"
           mode="screen"
         />
       </filter>
