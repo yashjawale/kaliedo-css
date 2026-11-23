@@ -13,6 +13,24 @@
     </style>
   </head>
   <body>
+    <svg class="filter-definitions" aria-hidden="true" focusable="false">
+      <filter id="kaleido-glass-ripple" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence
+          type="fractalNoise"
+          baseFrequency="0.035 0.055"
+          numOctaves="2"
+          seed="8"
+          result="glass-ripple"
+        />
+        <feDisplacementMap
+          in="SourceGraphic"
+          in2="glass-ripple"
+          scale="7"
+          xChannelSelector="R"
+          yChannelSelector="G"
+        />
+      </filter>
+    </svg>
     <main class="kaleidoscope" aria-label="Mirrored kaleidoscope wallpaper">
       <span class="kaleidoscope__facet" style="--facet-rotation: 0deg" aria-hidden="true"></span>
       <span class="kaleidoscope__facet" style="--facet-rotation: 30deg" aria-hidden="true"></span>
