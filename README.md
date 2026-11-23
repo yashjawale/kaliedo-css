@@ -18,3 +18,21 @@ Use `npm run watch:css` to rebuild the CSS as you edit the Sass source.
 Run `npm run dev` to start the local Vite server and Sass watcher together.
 Open the URL printed by Vite (usually `http://localhost:5173`) to view the demo;
 HTML changes reload automatically and Sass changes rebuild and hot-reload the CSS.
+
+## Variations
+
+The Sass source groups reusable facet, glass-surface, and linear-pattern styles
+into mixins. Radial is the default; add one modifier class to the `.kaleidoscope`
+element to try a linear variation:
+
+```html
+<div class="kaleidoscope kaleidoscope--vertical"></div>
+<div class="kaleidoscope kaleidoscope--horizontal"></div>
+<div class="kaleidoscope kaleidoscope--slanted"></div>
+```
+
+Linear variations need no facet children. Radial instances use `.kaleidoscope__facet`
+children; the demo in `index.html` shows the required 12 slices. All instances
+share the single SVG filter definition and can be sized independently with
+`--kaleido-section-height`. Add further directions to `$linear-variations` in
+`scss/kaleidoscope.scss`.

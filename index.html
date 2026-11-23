@@ -102,19 +102,24 @@
         />
       </filter>
     </svg>
-    <main class="kaleidoscope" aria-label="Mirrored kaleidoscope wallpaper">
-      <span class="kaleidoscope__facet" style="--facet-rotation: 0deg" aria-hidden="true"></span>
-      <span class="kaleidoscope__facet" style="--facet-rotation: 30deg" aria-hidden="true"></span>
-      <span class="kaleidoscope__facet" style="--facet-rotation: 60deg" aria-hidden="true"></span>
-      <span class="kaleidoscope__facet" style="--facet-rotation: 90deg" aria-hidden="true"></span>
-      <span class="kaleidoscope__facet" style="--facet-rotation: 120deg" aria-hidden="true"></span>
-      <span class="kaleidoscope__facet" style="--facet-rotation: 150deg" aria-hidden="true"></span>
-      <span class="kaleidoscope__facet" style="--facet-rotation: 180deg" aria-hidden="true"></span>
-      <span class="kaleidoscope__facet" style="--facet-rotation: 210deg" aria-hidden="true"></span>
-      <span class="kaleidoscope__facet" style="--facet-rotation: 240deg" aria-hidden="true"></span>
-      <span class="kaleidoscope__facet" style="--facet-rotation: 270deg" aria-hidden="true"></span>
-      <span class="kaleidoscope__facet" style="--facet-rotation: 300deg" aria-hidden="true"></span>
-      <span class="kaleidoscope__facet" style="--facet-rotation: 330deg" aria-hidden="true"></span>
+    <!-- One shared filter definition is reused by all three instances. -->
+    <main class="kaleidoscope-demo">
+      <div class="kaleidoscope" role="img" aria-label="Radial kaleidoscope">
+        <span class="kaleidoscope__facet" style="--facet-rotation: 0deg" aria-hidden="true"></span>
+        <span class="kaleidoscope__facet" style="--facet-rotation: 30deg" aria-hidden="true"></span>
+        <span class="kaleidoscope__facet" style="--facet-rotation: 60deg" aria-hidden="true"></span>
+        <span class="kaleidoscope__facet" style="--facet-rotation: 90deg" aria-hidden="true"></span>
+        <span class="kaleidoscope__facet" style="--facet-rotation: 120deg" aria-hidden="true"></span>
+        <span class="kaleidoscope__facet" style="--facet-rotation: 150deg" aria-hidden="true"></span>
+        <span class="kaleidoscope__facet" style="--facet-rotation: 180deg" aria-hidden="true"></span>
+        <span class="kaleidoscope__facet" style="--facet-rotation: 210deg" aria-hidden="true"></span>
+        <span class="kaleidoscope__facet" style="--facet-rotation: 240deg" aria-hidden="true"></span>
+        <span class="kaleidoscope__facet" style="--facet-rotation: 270deg" aria-hidden="true"></span>
+        <span class="kaleidoscope__facet" style="--facet-rotation: 300deg" aria-hidden="true"></span>
+        <span class="kaleidoscope__facet" style="--facet-rotation: 330deg" aria-hidden="true"></span>
+      </div>
+      <div class="kaleidoscope kaleidoscope--vertical" role="img" aria-label="Vertical kaleidoscope pattern"></div>
+      <div class="kaleidoscope kaleidoscope--slanted" role="img" aria-label="Slanted kaleidoscope pattern"></div>
     </main>
   </body>
 </html>

@@ -11,6 +11,7 @@
   --kaleido-diamond-size: 96px;
   --kaleido-glass-blur: 0.1px;
   --kaleido-glass-strength: 0.45;
+  --kaleido-section-height: 68vh;
 }
 
 .filter-definitions {
@@ -25,12 +26,16 @@ body {
   background: var(--kaleido-black);
 }
 
-/* Put this class on a section to create a static mirrored wallpaper. */
-/* Soft reflections and gentle refraction, like polished old glass. */
+.kaleidoscope-demo {
+  display: grid;
+  gap: 1rem;
+}
+
+/* Radial is the default; use a modifier for a linear variation. */
 .kaleidoscope {
   position: relative;
   isolation: isolate;
-  min-height: 100vh;
+  min-height: var(--kaleido-section-height, 100vh);
   overflow: hidden;
   background: var(--kaleido-black);
   filter: url("#kaleido-glass-ripple");
@@ -69,4 +74,34 @@ body {
   -webkit-backdrop-filter: blur(var(--kaleido-glass-blur));
   backdrop-filter: blur(var(--kaleido-glass-blur));
   opacity: var(--kaleido-glass-strength);
+}
+
+.kaleidoscope--vertical {
+  background-image: repeating-linear-gradient(90deg, color-mix(in srgb, var(--kaleido-red) 18%, transparent) 0 8%, color-mix(in srgb, var(--kaleido-orange) 16%, transparent) 8% 16%, color-mix(in srgb, var(--kaleido-yellow) 14%, transparent) 16% 24%, color-mix(in srgb, var(--kaleido-black) 22%, transparent) 24% 32%), var(--kaleido-source);
+  background-position: center;
+  background-size: 100% 100%, cover;
+  background-blend-mode: screen, normal;
+}
+.kaleidoscope--vertical .kaleidoscope__facet {
+  display: none;
+}
+
+.kaleidoscope--horizontal {
+  background-image: repeating-linear-gradient(0deg, color-mix(in srgb, var(--kaleido-red) 18%, transparent) 0 8%, color-mix(in srgb, var(--kaleido-orange) 16%, transparent) 8% 16%, color-mix(in srgb, var(--kaleido-yellow) 14%, transparent) 16% 24%, color-mix(in srgb, var(--kaleido-black) 22%, transparent) 24% 32%), var(--kaleido-source);
+  background-position: center;
+  background-size: 100% 100%, cover;
+  background-blend-mode: screen, normal;
+}
+.kaleidoscope--horizontal .kaleidoscope__facet {
+  display: none;
+}
+
+.kaleidoscope--slanted {
+  background-image: repeating-linear-gradient(135deg, color-mix(in srgb, var(--kaleido-red) 18%, transparent) 0 8%, color-mix(in srgb, var(--kaleido-orange) 16%, transparent) 8% 16%, color-mix(in srgb, var(--kaleido-yellow) 14%, transparent) 16% 24%, color-mix(in srgb, var(--kaleido-black) 22%, transparent) 24% 32%), var(--kaleido-source);
+  background-position: center;
+  background-size: 100% 100%, cover;
+  background-blend-mode: screen, normal;
+}
+.kaleidoscope--slanted .kaleidoscope__facet {
+  display: none;
 }
