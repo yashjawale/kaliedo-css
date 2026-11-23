@@ -4,24 +4,11 @@
   --kaleido-orange: #ff6a00;
   --kaleido-yellow: #ffd42a;
   --kaleido-black: #100604;
-  --kaleido-maroon: #4b1023;
-  --kaleido-stripe-width: 18px;
-  --kaleido-stripe-2: calc(var(--kaleido-stripe-width) + var(--kaleido-stripe-width));
-  --kaleido-stripe-3: calc(var(--kaleido-stripe-2) + var(--kaleido-stripe-width));
-  --kaleido-stripe-4: calc(var(--kaleido-stripe-3) + var(--kaleido-stripe-width));
-  --kaleido-stripe-5: calc(var(--kaleido-stripe-4) + var(--kaleido-stripe-width));
-  --kaleido-source: repeating-linear-gradient(
-    135deg,
-    var(--kaleido-maroon) 0 var(--kaleido-stripe-width),
-    var(--kaleido-red) var(--kaleido-stripe-width) var(--kaleido-stripe-2),
-    var(--kaleido-orange) var(--kaleido-stripe-2) var(--kaleido-stripe-3),
-    var(--kaleido-yellow) var(--kaleido-stripe-3) var(--kaleido-stripe-4),
-    var(--kaleido-black) var(--kaleido-stripe-4) var(--kaleido-stripe-5)
-  );
+  --kaleido-source: url("https://picsum.photos/2400");
   --kaleido-facet-left: 37.06%;
   --kaleido-facet-right: 62.94%;
   --kaleido-facet-top: 1.7%;
-  --kaleido-diamond-size: 72px;
+  --kaleido-diamond-size: 96px;
   --kaleido-glass-blur: 0.3px;
   --kaleido-glass-strength: 0.45;
 }
@@ -58,13 +45,13 @@ body {
     linear-gradient(
       45deg,
       transparent 46%,
-      color-mix(in srgb, var(--kaleido-yellow) 46%, transparent) 49%,
+      color-mix(in srgb, var(--kaleido-yellow) 22%, transparent) 49%,
       transparent 53%
     ),
     linear-gradient(
       -45deg,
       transparent 46%,
-      color-mix(in srgb, var(--kaleido-orange) 40%, transparent) 49%,
+      color-mix(in srgb, var(--kaleido-orange) 18%, transparent) 49%,
       transparent 53%
     ),
     repeating-conic-gradient(
