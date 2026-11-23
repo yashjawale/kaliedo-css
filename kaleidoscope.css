@@ -33,6 +33,11 @@
   overflow: hidden;
 }
 
+body {
+  margin: 0;
+  background: var(--kaleido-black);
+}
+
 /* Put this class on a section to create a static mirrored wallpaper. */
 .kaleidoscope {
   position: relative;
@@ -47,7 +52,7 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: max(100%, 100vh);
+  width: max(120%, 120vh);
   aspect-ratio: 1;
   background-image:
     linear-gradient(
