@@ -1,9 +1,11 @@
+@use "sass:map";
+
 // Compile-time layout and variation configuration.
 $facet-overscan: 120%;
 $linear-variations: (
-  vertical: 90deg,
-  horizontal: 0deg,
-  slanted: 135deg
+  vertical: (angle: 90deg, flip: scaleX(-1)),
+  horizontal: (angle: 0deg, flip: scaleY(-1)),
+  slanted: (angle: 135deg, flip: rotate(45deg) scaleY(-1) rotate(-45deg))
 );
 
 @mixin radial-facet($overscan: $facet-overscan) {
@@ -93,7 +95,7 @@ $linear-variations: (
   }
 }
 
-@mixin linear-image-variation($angle, $stripe-size: 8%) {
+@mixin linear-image-layers($angle, $stripe-size: 8%) {
   background-image:
     repeating-linear-gradient(
       $angle,
@@ -106,10 +108,31 @@ $linear-variations: (
   background-position: center;
   background-size: 100% 100%, cover;
   background-blend-mode: screen, normal;
+}
 
+@mixin linear-image-variation($angle, $stripe-size: 8%) {
+  @include linear-image-layers($angle, $stripe-size);
   .kaleidoscope__facet {
     display: none;
   }
+}
+
+@mixin mirrored-stripes($angle, $flip, $stripe-size: 8%) {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  @include linear-image-layers($angle, $stripe-size);
+  transform: $flip;
+  -webkit-mask-image: repeating-linear-gradient(
+    $angle,
+    #000 0 $stripe-size,
+    transparent $stripe-size calc($stripe-size * 2)
+  );
+  mask-image: repeating-linear-gradient(
+    $angle,
+    #000 0 $stripe-size,
+    transparent $stripe-size calc($stripe-size * 2)
+  );
 }
 
 /* Customization constants */
@@ -143,6 +166,20 @@ body {
 .kaleidoscope-demo {
   display: grid;
   gap: 1rem;
+
+  &__item {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  &__heading {
+    margin: 0;
+    padding: 0.75rem 1rem 0;
+    color: #fff0d5;
+    font: 600 0.9rem/1.2 ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
 }
 
 /* Radial is the default; use a modifier for a linear variation. */
@@ -162,8 +199,15 @@ body {
   @include glass-surface;
 }
 
-@each $name, $angle in $linear-variations {
+@each $name, $direction in $linear-variations {
+  $angle: map.get($direction, angle);
+  $flip: map.get($direction, flip);
+
   .kaleidoscope--#{$name} {
     @include linear-image-variation($angle);
+  }
+
+  .kaleidoscope--#{$name}.kaleidoscope--mirrored > .kaleidoscope__mirror {
+    @include mirrored-stripes($angle, $flip);
   }
 }

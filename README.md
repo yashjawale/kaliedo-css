@@ -29,10 +29,15 @@ element to try a linear variation:
 <div class="kaleidoscope kaleidoscope--vertical"></div>
 <div class="kaleidoscope kaleidoscope--horizontal"></div>
 <div class="kaleidoscope kaleidoscope--slanted"></div>
+<div class="kaleidoscope kaleidoscope--horizontal kaleidoscope--mirrored">
+  <div class="kaleidoscope__mirror" aria-hidden="true"></div>
+</div>
 ```
 
 Linear variations need no facet children. Radial instances use `.kaleidoscope__facet`
 children; the demo in `index.html` shows the required 12 slices. All instances
 share the single SVG filter definition and can be sized independently with
-`--kaleido-section-height`. Add further directions to `$linear-variations` in
-`scss/kaleidoscope.scss`.
+`--kaleido-section-height`. Add `kaleidoscope--mirrored` and its
+`.kaleidoscope__mirror` child to alternate mirrored and unmirrored stripes. The
+demo includes headings and mirrored examples for each direction.
+Add further directions to `$linear-variations` in `scss/kaleidoscope.scss`.

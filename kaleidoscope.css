@@ -30,6 +30,18 @@ body {
   display: grid;
   gap: 1rem;
 }
+.kaleidoscope-demo__item {
+  display: grid;
+  gap: 0.5rem;
+}
+.kaleidoscope-demo__heading {
+  margin: 0;
+  padding: 0.75rem 1rem 0;
+  color: #fff0d5;
+  font: 600 0.9rem/1.2 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
 
 /* Radial is the default; use a modifier for a linear variation. */
 .kaleidoscope {
@@ -86,6 +98,19 @@ body {
   display: none;
 }
 
+.kaleidoscope--vertical.kaleidoscope--mirrored > .kaleidoscope__mirror {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background-image: repeating-linear-gradient(90deg, color-mix(in srgb, var(--kaleido-red) 18%, transparent) 0 8%, color-mix(in srgb, var(--kaleido-orange) 16%, transparent) 8% 16%, color-mix(in srgb, var(--kaleido-yellow) 14%, transparent) 16% 24%, color-mix(in srgb, var(--kaleido-black) 22%, transparent) 24% 32%), var(--kaleido-source);
+  background-position: center;
+  background-size: 100% 100%, cover;
+  background-blend-mode: screen, normal;
+  transform: scaleX(-1);
+  -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 8%, transparent 8% 16%);
+  mask-image: repeating-linear-gradient(90deg, #000 0 8%, transparent 8% 16%);
+}
+
 .kaleidoscope--horizontal {
   background-image: repeating-linear-gradient(0deg, color-mix(in srgb, var(--kaleido-red) 18%, transparent) 0 8%, color-mix(in srgb, var(--kaleido-orange) 16%, transparent) 8% 16%, color-mix(in srgb, var(--kaleido-yellow) 14%, transparent) 16% 24%, color-mix(in srgb, var(--kaleido-black) 22%, transparent) 24% 32%), var(--kaleido-source);
   background-position: center;
@@ -96,6 +121,19 @@ body {
   display: none;
 }
 
+.kaleidoscope--horizontal.kaleidoscope--mirrored > .kaleidoscope__mirror {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background-image: repeating-linear-gradient(0deg, color-mix(in srgb, var(--kaleido-red) 18%, transparent) 0 8%, color-mix(in srgb, var(--kaleido-orange) 16%, transparent) 8% 16%, color-mix(in srgb, var(--kaleido-yellow) 14%, transparent) 16% 24%, color-mix(in srgb, var(--kaleido-black) 22%, transparent) 24% 32%), var(--kaleido-source);
+  background-position: center;
+  background-size: 100% 100%, cover;
+  background-blend-mode: screen, normal;
+  transform: scaleY(-1);
+  -webkit-mask-image: repeating-linear-gradient(0deg, #000 0 8%, transparent 8% 16%);
+  mask-image: repeating-linear-gradient(0deg, #000 0 8%, transparent 8% 16%);
+}
+
 .kaleidoscope--slanted {
   background-image: repeating-linear-gradient(135deg, color-mix(in srgb, var(--kaleido-red) 18%, transparent) 0 8%, color-mix(in srgb, var(--kaleido-orange) 16%, transparent) 8% 16%, color-mix(in srgb, var(--kaleido-yellow) 14%, transparent) 16% 24%, color-mix(in srgb, var(--kaleido-black) 22%, transparent) 24% 32%), var(--kaleido-source);
   background-position: center;
@@ -104,4 +142,17 @@ body {
 }
 .kaleidoscope--slanted .kaleidoscope__facet {
   display: none;
+}
+
+.kaleidoscope--slanted.kaleidoscope--mirrored > .kaleidoscope__mirror {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background-image: repeating-linear-gradient(135deg, color-mix(in srgb, var(--kaleido-red) 18%, transparent) 0 8%, color-mix(in srgb, var(--kaleido-orange) 16%, transparent) 8% 16%, color-mix(in srgb, var(--kaleido-yellow) 14%, transparent) 16% 24%, color-mix(in srgb, var(--kaleido-black) 22%, transparent) 24% 32%), var(--kaleido-source);
+  background-position: center;
+  background-size: 100% 100%, cover;
+  background-blend-mode: screen, normal;
+  transform: rotate(45deg) scaleY(-1) rotate(-45deg);
+  -webkit-mask-image: repeating-linear-gradient(135deg, #000 0 8%, transparent 8% 16%);
+  mask-image: repeating-linear-gradient(135deg, #000 0 8%, transparent 8% 16%);
 }
