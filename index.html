@@ -30,6 +30,14 @@
           yChannelSelector="G"
           result="warped-glass"
         />
+        <feConvolveMatrix
+          in="warped-glass"
+          order="3"
+          kernelMatrix="0 -0.5 0 -0.5 3 -0.5 0 -0.5 0"
+          divisor="1"
+          preserveAlpha="true"
+          result="sharpened-glass"
+        />
         <feColorMatrix
           in="glass-ripple"
           type="saturate"
@@ -40,7 +48,7 @@
           <feFuncA type="table" tableValues="0 0.05" />
         </feComponentTransfer>
         <feBlend
-          in="warped-glass"
+          in="sharpened-glass"
           in2="subtle-ripple"
           mode="soft-light"
           result="refracted-tones"

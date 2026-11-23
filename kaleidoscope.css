@@ -9,7 +9,7 @@
   --kaleido-facet-right: 62.94%;
   --kaleido-facet-top: 1.7%;
   --kaleido-diamond-size: 96px;
-  --kaleido-glass-blur: 0.3px;
+  --kaleido-glass-blur: 0.1px;
   --kaleido-glass-strength: 0.45;
 }
 
@@ -56,10 +56,10 @@ body {
     ),
     repeating-conic-gradient(
       from 15deg,
-      color-mix(in srgb, var(--kaleido-red) 28%, transparent) 0deg 30deg,
-      color-mix(in srgb, var(--kaleido-orange) 24%, transparent) 30deg 60deg,
-      color-mix(in srgb, var(--kaleido-yellow) 22%, transparent) 60deg 90deg,
-      color-mix(in srgb, var(--kaleido-black) 40%, transparent) 90deg 120deg
+      color-mix(in srgb, var(--kaleido-red) 12%, transparent) 0deg 30deg,
+      color-mix(in srgb, var(--kaleido-orange) 10%, transparent) 30deg 60deg,
+      color-mix(in srgb, var(--kaleido-yellow) 10%, transparent) 60deg 90deg,
+      color-mix(in srgb, var(--kaleido-black) 18%, transparent) 90deg 120deg
     ),
     var(--kaleido-source);
   background-position: center;
