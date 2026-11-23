@@ -1,0 +1,123 @@
+// Compile-time layout value for facet overscan.
+$facet-overscan: 120%;
+
+/* Customization constants */
+:root {
+  --kaleido-red: #e52218;
+  --kaleido-orange: #ff6a00;
+  --kaleido-yellow: #ffd42a;
+  --kaleido-black: #100604;
+  --kaleido-source: url("https://picsum.photos/2400");
+  --kaleido-facet-left: 37.06%;
+  --kaleido-facet-right: 62.94%;
+  --kaleido-facet-top: 1.7%;
+  --kaleido-diamond-size: 96px;
+  --kaleido-glass-blur: 0.1px;
+  --kaleido-glass-strength: 0.45;
+}
+
+.filter-definitions {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--kaleido-black);
+}
+
+/* Put this class on a section to create a static mirrored wallpaper. */
+/* Soft reflections and gentle refraction, like polished old glass. */
+.kaleidoscope {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  overflow: hidden;
+  background: var(--kaleido-black);
+  filter: url("#kaleido-glass-ripple");
+
+  &__facet {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max($facet-overscan, 120vh);
+    aspect-ratio: 1;
+    background-image:
+      linear-gradient(
+        45deg,
+        transparent 46%,
+        rgb(255 255 255 / 18%) 49%,
+        transparent 53%
+      ),
+      linear-gradient(
+        -45deg,
+        transparent 46%,
+        rgb(0 0 0 / 18%) 49%,
+        transparent 53%
+      ),
+      repeating-conic-gradient(
+        from 15deg,
+        color-mix(in srgb, var(--kaleido-red) 12%, transparent) 0deg 30deg,
+        color-mix(in srgb, var(--kaleido-orange) 10%, transparent) 30deg 60deg,
+        color-mix(in srgb, var(--kaleido-yellow) 10%, transparent) 60deg 90deg,
+        color-mix(in srgb, var(--kaleido-black) 18%, transparent) 90deg 120deg
+      ),
+      var(--kaleido-source);
+    background-position: center;
+    background-size:
+      var(--kaleido-diamond-size) var(--kaleido-diamond-size),
+      var(--kaleido-diamond-size) var(--kaleido-diamond-size),
+      cover,
+      cover;
+    background-blend-mode: soft-light, soft-light, screen, normal;
+    clip-path: polygon(
+      50% 50%,
+      var(--kaleido-facet-left) var(--kaleido-facet-top),
+      var(--kaleido-facet-right) var(--kaleido-facet-top)
+    );
+    transform: translate(-50%, -50%) rotate(var(--facet-rotation));
+    transform-origin: center;
+    filter: saturate(1.5) contrast(1.2);
+
+    &:nth-child(even) {
+      transform: translate(-50%, -50%) rotate(var(--facet-rotation)) scaleX(-1);
+    }
+  }
+
+  &::before,
+  &::after {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    content: "";
+    pointer-events: none;
+  }
+
+  &::before {
+    background:
+      linear-gradient(
+        112deg,
+        transparent 0 29%,
+        rgb(255 225 190 / 3%) 35%,
+        rgb(255 225 190 / 6%) 39%,
+        rgb(255 225 190 / 2%) 44%,
+        transparent 51% 100%
+      ),
+      linear-gradient(
+        174deg,
+        rgb(255 238 215 / 4%),
+        transparent 15% 79%,
+        rgb(255 210 166 / 3%)
+      );
+    mix-blend-mode: soft-light;
+    opacity: var(--kaleido-glass-strength);
+  }
+
+  &::after {
+    -webkit-backdrop-filter: blur(var(--kaleido-glass-blur));
+    backdrop-filter: blur(var(--kaleido-glass-blur));
+    opacity: var(--kaleido-glass-strength);
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "kaliedo-css",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build:css": "sass --no-source-map scss/kaleidoscope.scss kaleidoscope.css",
+    "watch:css": "sass --watch --no-source-map scss/kaleidoscope.scss:kaleidoscope.css"
+  },
+  "devDependencies": {
+    "sass": "^1.89.0"
+  }
+}
