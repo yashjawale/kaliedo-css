@@ -45,13 +45,13 @@ body {
     linear-gradient(
       45deg,
       transparent 46%,
-      color-mix(in srgb, var(--kaleido-yellow) 22%, transparent) 49%,
+      rgb(255 255 255 / 18%) 49%,
       transparent 53%
     ),
     linear-gradient(
       -45deg,
       transparent 46%,
-      color-mix(in srgb, var(--kaleido-orange) 18%, transparent) 49%,
+      rgb(0 0 0 / 18%) 49%,
       transparent 53%
     ),
     repeating-conic-gradient(
@@ -68,7 +68,7 @@ body {
     var(--kaleido-diamond-size) var(--kaleido-diamond-size),
     cover,
     cover;
-  background-blend-mode: screen, screen, screen, normal;
+  background-blend-mode: soft-light, soft-light, screen, normal;
   clip-path: polygon(
     50% 50%,
     var(--kaleido-facet-left) var(--kaleido-facet-top),
