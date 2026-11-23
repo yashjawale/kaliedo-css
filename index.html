@@ -28,6 +28,61 @@
           scale="7"
           xChannelSelector="R"
           yChannelSelector="G"
+          result="warped-glass"
+        />
+        <feColorMatrix
+          in="glass-ripple"
+          type="saturate"
+          values="0"
+          result="monochrome-ripple"
+        />
+        <feComponentTransfer in="monochrome-ripple" result="subtle-ripple">
+          <feFuncA type="table" tableValues="0 0.05" />
+        </feComponentTransfer>
+        <feBlend
+          in="warped-glass"
+          in2="subtle-ripple"
+          mode="soft-light"
+          result="refracted-tones"
+        />
+        <feDiffuseLighting
+          in="glass-ripple"
+          surfaceScale="3"
+          diffuseConstant="0.55"
+          lighting-color="#806b5a"
+          result="ripple-shading"
+        >
+          <feDistantLight azimuth="225" elevation="56" />
+        </feDiffuseLighting>
+        <feComponentTransfer in="ripple-shading" result="subtle-shading">
+          <feFuncA type="table" tableValues="0 0.22" />
+        </feComponentTransfer>
+        <feBlend
+          in="refracted-tones"
+          in2="subtle-shading"
+          mode="soft-light"
+          result="shaded-ripples"
+        />
+        <feSpecularLighting
+          in="glass-ripple"
+          surfaceScale="1.2"
+          specularConstant="0.08"
+          specularExponent="24"
+          lighting-color="#b98454"
+          result="glass-highlights"
+        >
+          <feDistantLight azimuth="225" elevation="58" />
+        </feSpecularLighting>
+        <feComposite
+          in="glass-highlights"
+          in2="SourceAlpha"
+          operator="in"
+          result="clipped-highlights"
+        />
+        <feBlend
+          in="shaded-ripples"
+          in2="clipped-highlights"
+          mode="screen"
         />
       </filter>
     </svg>
